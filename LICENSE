@@ -1,0 +1,74 @@
+Obshader License & Third-Party Notices
+======================================
+
+Copyright (c) 2025-2026 Obshader Authors.
+
+-------------------------------------------------------------------------------
+1. Obshader Mod & Built-in Precompiled Shaders — All Rights Reserved
+-------------------------------------------------------------------------------
+
+Except as explicitly granted in Sections 2 and 3 below, ALL RIGHTS ARE RESERVED
+for Obshader, including its Java source/bytecode, native integration glue,
+configuration assets, and the built-in precompiled "advanced" shader bundle
+(assets/obshader/builtin/advanced.obsp).
+
+You MAY:
+- Download and use official releases of Obshader for personal Minecraft gameplay.
+- Include unmodified official CurseForge releases of Obshader in CurseForge
+  modpacks via CurseForge's manifest dependency system.
+
+You MAY NOT, without prior written permission from the copyright holders:
+- Redistribute or re-upload Obshader JARs or extracted assets to third-party
+  websites, mirrors, or mod repositories.
+- Decompile, disassemble, reverse-engineer, extract, or reuse shader logic or
+  precompiled shader stages from the built-in "advanced" shader bundle
+  (assets/obshader/builtin/advanced.obsp) in other mods, shaderpacks, or projects.
+- Distribute modified versions of Obshader or remove copyright/license notices.
+
+-------------------------------------------------------------------------------
+2. Public Addon API & Custom Shaderpack SDK — MIT License
+-------------------------------------------------------------------------------
+
+The public Addon API under package `com.obshader.api.*`, the Slang shader SDK
+headers under `assets/obshader/sdk/*.slang`, and the starter shaderpack under
+`assets/obshader/example/*` are licensed under the MIT License so third-party
+developers may freely build and distribute Obshader addons and custom Slang
+shaderpacks:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+3. Bundled Third-Party Software — Shader-Slang Compiler
+-------------------------------------------------------------------------------
+
+Obshader distributions with an embedded compiler include unmodified shared
+libraries from the Shader-Slang project (https://github.com/shader-slang/slang):
+- slang-compiler.dll
+- slang-glslang.dll
+- slang-glsl-module.dll
+
+Shader-Slang is licensed under the Apache License, Version 2.0 with LLVM
+Exceptions (SPDX: Apache-2.0 WITH LLVM-exception), along with permissive
+subcomponent licenses (glslang, SPIRV-Headers, SPIRV-Tools, etc.).
+
+Distributions that bundle these libraries carry their license texts and notices
+inside the JAR under:
+- META-INF/NOTICE.txt
+- META-INF/THIRD_PARTY_LICENSES/SLANG_LICENSE.txt
+- META-INF/THIRD_PARTY_LICENSES/SLANG_LICENSES/
