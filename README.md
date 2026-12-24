@@ -4,6 +4,8 @@ This repository is used only to distribute Obshader release binaries and changel
 
 Download release files from the Releases page. Each release includes `SHA256SUMS.txt` for verifying downloaded JARs.
 
+CurseForge: https://www.curseforge.com/minecraft/mc-mods/obshader
+
 ## Supported Versions
 
 - Minecraft: `1.20.1` - `26.3`
@@ -20,7 +22,7 @@ Download release files from the Releases page. Each release includes `SHA256SUMS
 
 - Built-in Advanced shaders are precompiled inside each release JAR (`assets/obshader/builtin/advanced.obsp`).
 - GitHub release JARs also bundle unmodified Windows x64 shared libraries from Shader-Slang `v2026.17` (`slang-compiler.dll`, `slang-glslang.dll`, `slang-glsl-module.dll`) so custom Slang shader packs can be compiled at runtime.
-- On CurseForge releases, those compiler binaries are omitted and custom Slang shader packs require a separately installed `slangc`.
+- On CurseForge releases (https://www.curseforge.com/minecraft/mc-mods/obshader), those compiler binaries are omitted and custom Slang shader packs require a separately installed `slangc`.
 
 ## License and Third-Party Notices
 
