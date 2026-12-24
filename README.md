@@ -1,14 +1,38 @@
-# Obshader Releases
+# Obshader
 
-Private binary release repository for **Obshader** (no source code is stored here).
+This repository is used only to distribute Obshader release binaries and changelogs. Source code is not hosted here.
 
-## Coverage
+Download release files from the Releases page. Each release includes `SHA256SUMS.txt` for verifying downloaded JARs.
 
-- **Minecraft**: `1.20.1` – `26.3`
-- **Loaders**: Fabric (23), NeoForge (23), Forge (21) — 67 artifacts per release
+## Supported Versions
 
-## Notes
+- Minecraft: `1.20.1` - `26.3`
+- Loaders: Fabric, NeoForge, Forge (67 builds per release)
 
-- Built-in Advanced shaders are precompiled.
-- GitHub release archives bundle the Windows x64 Slang compiler runtime (`slang-compiler.dll`, `slang-glslang.dll`, `slang-glsl-module.dll`) for compiling custom Slang shader packs.
-- See [CHANGELOG.md](CHANGELOG.md) and each GitHub Release for version notes and `SHA256SUMS.txt` checksums.
+## Stability and Compatibility Notes
+
+- Minecraft `26.2` uses Minecraft's native Vulkan rendering backend and is currently the most likely version to run stably.
+- Minecraft versions below `26.2` (`1.20.1` - `26.1.2`) use Obshader's standalone Vulkan 1.2 renderer. That renderer is currently in a bug-fixing and stabilization phase, so visual artifacts, performance variance, or runtime bugs may still occur.
+- This mod is still under active development and is not yet complete across all versions.
+- Development and testing are performed only on NVIDIA GPUs. Behavior on AMD and Intel GPUs is untested and not guaranteed.
+
+## Bundled Compiler Runtime
+
+- Built-in Advanced shaders are precompiled inside each release JAR (`assets/obshader/builtin/advanced.obsp`).
+- GitHub release JARs also bundle unmodified Windows x64 shared libraries from Shader-Slang `v2026.17` (`slang-compiler.dll`, `slang-glslang.dll`, `slang-glsl-module.dll`) so custom Slang shader packs can be compiled at runtime.
+- On CurseForge releases, those compiler binaries are omitted and custom Slang shader packs require a separately installed `slangc`.
+
+## License and Third-Party Notices
+
+See [LICENSE](LICENSE) for the full terms.
+
+- Obshader mod and built-in precompiled Advanced shaders (`assets/obshader/builtin/advanced.obsp`): **All Rights Reserved**.
+  - Personal gameplay use and inclusion of unmodified official releases in modpacks via CurseForge's dependency system are permitted.
+  - Redistribution to third-party sites, modification, and decompiling/extracting/reusing `advanced.obsp` are not permitted without prior written permission.
+- Public Addon API (`com.obshader.api.*`), Slang SDK headers (`assets/obshader/sdk/*.slang`), and starter shader pack (`assets/obshader/example/*`): **MIT License**.
+- Bundled Shader-Slang compiler (`v2026.17`, https://github.com/shader-slang/slang): **Apache-2.0 WITH LLVM-exception** (unmodified upstream Windows x64 binaries), along with its permissive subcomponent licenses (`glslang`, `SPIRV-Tools`, `SPIRV-Headers`, `miniz`, `lz4`, `unordered_dense`, `fast_float`, `cmark`, `mimalloc`).
+  - Full notices and license texts are included inside each with-compiler JAR under `META-INF/NOTICE.txt`, `META-INF/THIRD_PARTY_LICENSES/SLANG_LICENSE.txt`, and `META-INF/THIRD_PARTY_LICENSES/SLANG_LICENSES/`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
