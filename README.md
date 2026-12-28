@@ -16,7 +16,7 @@ CurseForge: https://www.curseforge.com/minecraft/mc-mods/obshader
 - Minecraft `26.2` uses Minecraft's native Vulkan rendering backend and is currently the most likely version to run stably.
 - Minecraft versions below `26.2` (`1.20.1` - `26.1.2`) use Obshader's standalone Vulkan 1.2 renderer. That renderer is currently in a bug-fixing and stabilization phase, so visual artifacts, performance variance, or runtime bugs may still occur.
 - This mod is still under active development and is not yet complete across all versions.
-- Development and testing are performed only on NVIDIA GPUs. Behavior on AMD and Intel GPUs is untested and not guaranteed.
+- AMD GPU Vulkan rendering and AMD RDNA2/3/4 hardware ray queries (`VK_KHR_ray_query`) are supported and prepared across Vulkan targets (all vendor locks removed, mandatory vertex formats enforced, spec-compliant barriers and memory selection enabled). However, local development and live testing are still performed on NVIDIA GPUs, so physical AMD GPU behavior has not yet been live-tested by the author.
 
 ## Bundled Compiler Runtime
 
