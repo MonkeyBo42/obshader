@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.4.2
+
+### Persistent Puddles & Natural Evaporation (All Versions: 1.20.1 - 26.3)
+- Separated persistent surface moisture (`OpticsOptions.y`) from active falling rainfall (`Environment.z`) so standing puddles and damp surfaces no longer vanish the instant rain stops.
+- After rain ends, active raindrop ripples and wall runoff streaks stop smoothly, lingering puddles settle into calm mirror-like reflections, hold briefly, and gradually evaporate and shrink inward from shallow edges toward deeper basins (modulated by sunlight).
+- Kept rain shelter heightfield/biome tracking active while surfaces remain wet across Minecraft 26.2, 26.3, and the pre-26.2 standalone Vulkan renderer.
+
+### Distant Terrain LOD & Hardware RT Stability Fixes
+- Fixed a camera-turn artifact on Minecraft 26.2 and 26.3 where frustum-culled nearby chunks briefly lost native coverage and triggered forward-pulled 520ms dither fades (appearing as reddish block regions briefly fading in and out over real terrain). Native coverage now uses 360° loaded sections, and handoff fades are restricted to horizon chunks.
+- Fixed hanging vines, glow lichen, spore blossoms, and other thin non-solid plants being baked into solid full-height columns in Distant Terrain LOD captures across all versions.
+- Fixed Vulkan hardware ray-query synchronization and async race conditions: ring-buffered acceleration structure scratch memory across 3 slots, added `AS_BUILD` -> `AS_BUILD` scratch barriers, zero-initialized TLAS instance buffers, tracked per-section invalidation generations to reject stale async meshes, and matched 8-block anchor rounding to GPU float precision.
+
+### AMD GPU Vulkan & Ray Accelerator (`VK_KHR_ray_query`) Readiness
+- Removed the NVIDIA-only vendor lock on Minecraft 26.2 Forge and NeoForge so AMD (and Intel) Vulkan GPUs can run Obshader.
+- Removed unnecessary `shaderFloat16` and `shaderInt16` requirements from `VulkanRayQueryDevice`, requiring only `VK_KHR_ray_query`, `VK_KHR_acceleration_structure`, `VK_KHR_deferred_host_operations`, `bufferDeviceAddress`, and `shaderInt64`.
+- Added finite-ray and `TMax > TMin` safety guards in ray-query shaders (`solar_visibility`, `blocklight`, `water_caustics`).
+- Replaced unsupported 24-bit `VK_FORMAT_R8G8B8_SNORM` vertex attributes with mandatory 32-bit `VK_FORMAT_R8G8B8A8_SNORM` in the pre-26.2 standalone Vulkan renderer.
+- Added AMD-safe non-ReBAR BAR memory selection, spec-valid `BOTTOM_OF_PIPE` interop barrier transitions, `GL_OPTIMAL_TILING_EXT`, and Vulkan/OpenGL device UUID matching with automatic staging fallback on multi-GPU setups.
+- Note: Local development and live testing are still performed on NVIDIA GPUs; physical AMD GPU behavior has not yet been live-tested by the author.
+
+### Visual & Lighting Improvements Included Since 2.4.1
+- Overhauled rain streaks, refractive splashes, raindrop ripples, and shallow puddle reflections/refraction for a more realistic look without isolated ring artifacts.
+- Fixed white outline artifacts on cutout grass, ferns, and flowers across resolutions, and fixed excessive bloom on glowing signs.
+- Added a **Light Sources & Colors** customization menu covering 16 light channels (sunlight, moonlight, skylight, block emitters, and held lights) with per-channel intensity and custom color tinting.
+
+### Distribution
+- Built-in Advanced shaders are precompiled, and GitHub release archives bundle the Slang compiler runtime (`slang-compiler.dll`, `slang-glslang.dll`, `slang-glsl-module.dll`) for compiling custom Slang shader packs.
+
 ## 2.4.1
 
 ### Stability & RT / Crash Fixes
