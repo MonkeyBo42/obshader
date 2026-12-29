@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.4.3
+
+### Bug Fixes
+- Fixed End Portal and End Gateway rendering across all supported Minecraft versions (`1.20.1` - `26.3`, Fabric / NeoForge / Forge, Advanced & Lite), resolving portals disappearing over solid terrain on `26.2` / `26.3`, correcting portal layer parallax transforms and vanilla `GameTime` pacing on the pre-26.2 standalone Vulkan renderer, and preventing TAA smearing.
+- Fixed volumetric snow appearing overly bright in unlit dark night areas so snowfall now responds naturally to scene lighting (dim in unlit night air, warmly illuminated near lanterns/torches/lightning, and crisp in daylight).
+- Fixed vanilla snow tiling artifacts and improved modded rendering compatibility (including Cobblemon nametag contrast/readability, emissives, and Create/modded blocks and effects) across native and standalone Vulkan renderers.
+
+### New Features & Visual Updates
+- Upgraded snowfall to multi-layer 3D volumetric snow with realistic depth and lighting response, plus an **On/Off** toggle in Shader Settings.
+- Added realistic thunderstorm lightning flashes with cloud/sky illumination and flash-lit volumetric weather, synchronized to fire ahead of thunder audio.
+
+### Distribution
+- Built-in Advanced shaders are precompiled, and GitHub release archives bundle the Slang compiler runtime (`slang-compiler.dll`, `slang-glslang.dll`, `slang-glsl-module.dll`) for custom Slang shader packs.
+
 ## 2.4.2
 
 ### Persistent Puddles & Natural Evaporation (All Versions: 1.20.1 - 26.3)
