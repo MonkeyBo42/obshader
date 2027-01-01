@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.4.6
+
+### Hardware Ray Tracing (VK_KHR_ray_query)
+- Enabled full hardware ray-query acceleration across NVIDIA RTX and AMD RDNA 2/3/4 GPUs on all supported Minecraft versions (1.20.1 - 26.4.1), including the pre-26.2 standalone Vulkan 1.2 renderer.
+
+### Water, Underwater & Reflections
+- Overhauled underwater optics with a physical wave-refracted Snell's window and underwater seabed reflection.
+- Refined low-profile 3D water surface waves and multi-scale ripples for more natural shorelines and water detail.
+- Fixed underwater artifacts, dark water-surface streaks, and water reflection striping; improved oblique-angle glass character reflections and expanded Shader Settings options.
+
+### Standalone Vulkan (<26.2) Nether & Stability Fixes
+- Eliminated Nether frame-pacing stutters (bounded light selection, persistent Nether cluster queue, air-section rescan fix, scrolling Nether fog, and fire-age tick filtering).
+- Restored 26.2-parity Magma Block incandescence and dark-area PBR lighting/IBL, and fixed the spreading black water-reflection artifact.
+
+### Distribution
+- Hardened 26.2 - 26.4.1 JARs by removing TinyFileDialogs, unnecessary java.lang.reflect calls, and direct stdout calls.
+- Built-in shaders are precompiled as debug-stripped Khronos SPIR-V modules, and GitHub release JARs bundle the Slang compiler runtime (slang-compiler.dll, slang-glslang.dll, slang-glsl-module.dll) for custom Slang shader packs.
+
 ## 2.4.5
 
 ### PBR & POM Improvements
