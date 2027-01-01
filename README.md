@@ -20,7 +20,7 @@ CurseForge: https://www.curseforge.com/minecraft/mc-mods/obshader
 
 ## Bundled Compiler Runtime
 
-- Built-in Advanced shaders are precompiled inside each release JAR (`assets/obshader/builtin/advanced.obsp`).
+- Built-in Advanced shaders are precompiled inside each release JAR as debug-stripped Khronos SPIR-V modules (`assets/obshader/builtin/advanced/manifest.json` and `.spv` files).
 - GitHub release JARs also bundle unmodified Windows x64 shared libraries from Shader-Slang `v2026.17` (`slang-compiler.dll`, `slang-glslang.dll`, `slang-glsl-module.dll`) so custom Slang shader packs can be compiled at runtime.
 - On CurseForge releases (https://www.curseforge.com/minecraft/mc-mods/obshader), those compiler binaries are omitted and custom Slang shader packs require a separately installed `slangc`.
 
@@ -28,9 +28,9 @@ CurseForge: https://www.curseforge.com/minecraft/mc-mods/obshader
 
 See [LICENSE](LICENSE) for the full terms.
 
-- Obshader mod and built-in precompiled Advanced shaders (`assets/obshader/builtin/advanced.obsp`): **All Rights Reserved**.
+- Obshader mod and built-in precompiled Advanced shaders (`assets/obshader/builtin/advanced/`): **All Rights Reserved**.
   - Personal gameplay use and inclusion of unmodified official releases in modpacks via CurseForge's dependency system are permitted.
-  - Redistribution to third-party sites, modification, and decompiling/extracting/reusing `advanced.obsp` are not permitted without prior written permission.
+  - Redistribution to third-party sites, modification, and decompiling/extracting/reusing the precompiled shader binaries are not permitted without prior written permission.
 - Public Addon API (`com.obshader.api.*`), Slang SDK headers (`assets/obshader/sdk/*.slang`), and starter shader pack (`assets/obshader/example/*`): **MIT License**.
 - Bundled Shader-Slang compiler (`v2026.17`, https://github.com/shader-slang/slang): **Apache-2.0 WITH LLVM-exception** (unmodified upstream Windows x64 binaries), along with its permissive subcomponent licenses (`glslang`, `SPIRV-Tools`, `SPIRV-Headers`, `miniz`, `lz4`, `unordered_dense`, `fast_float`, `cmark`, `mimalloc`).
   - Full notices and license texts are included inside each with-compiler JAR under `META-INF/NOTICE.txt`, `META-INF/THIRD_PARTY_LICENSES/SLANG_LICENSE.txt`, and `META-INF/THIRD_PARTY_LICENSES/SLANG_LICENSES/`.
