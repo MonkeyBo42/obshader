@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4.5
+
+### PBR & POM Improvements
+- Upgraded terrain PBR and Parallax Occlusion Mapping (POM) across all supported versions (`1.20.1` - `26.4.1`) with LabPBR 1.3 support, seamless borderless POM edge handling, and connected-texture material map compatibility.
+- Fixed close-up texture and normal-map blur on PBR blocks via texel-aware normal filtering and native height-texel gradient sampling.
+- Added live PBR & POM settings (applied immediately without shader recompilation): POM interpolation mode (`Smooth` / `Crisp Bevel` / `Hard Stepped`), normal map filter (`Crisp` / `Smooth` / `Sharp Nearest`), POM quality, edge mode, self-shadowing strength, and wall bevel strength.
+- Added an experimental **POM Rain Puddles** option (Off by default): during rain, water pools inside recessed POM grooves and seams first with reflections and wet shorelines while raised surfaces remain above water.
+
+### Lighting, Shadow, God Ray & Version Updates
+- Added full Minecraft `26.4` and `26.4.1` support across Fabric, NeoForge, and Forge (73 builds per release) with Auto PBR coverage for new blocks.
+- Fixed sunlight leakage through caves, mountains at grazing sunset angles, and half-slabs across shadow cascades.
+- Overhauled overworld and underwater volumetric god rays, preventing false light shafts inside enclosed caves/mountains and calibrating underwater shaft intensity.
+- Improved entity shadow shading and fixed lush cave foliage shadow flickering and 1-block shallow water visibility.
+- GitHub release JARs bundle the Slang compiler runtime for custom Slang shader packs.
+
 ## 2.4.3
 
 ### Bug Fixes
