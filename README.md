@@ -8,8 +8,8 @@ CurseForge: https://www.curseforge.com/minecraft/mc-mods/obshader
 
 ## Supported Versions
 
-- Minecraft: `1.20.1` - `26.3`
-- Loaders: Fabric, NeoForge, Forge (67 builds per release)
+- Minecraft: `1.20.1` - `26.4.1`
+- Loaders: Fabric, NeoForge, Forge (73 builds per release)
 
 ## Stability and Compatibility Notes
 
