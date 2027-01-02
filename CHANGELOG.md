@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.4.7
+
+### Snow & Night Weather Visibility
+- Fixed volumetric snowfall fading out and disappearing in dark and moonless night environments by calibrating the night ambient floor, moonlight scatter response, and physical snowflake opacity modulation.
+- Added Dark Brightness compatibility for snowfall while keeping night snow naturally dim and responsive to moonlight, block lights, lightning flashes, and daylight.
+
+### Standalone Vulkan (<26.2) Weather Parity
+- Fixed vanilla rain and snow curtains rendering in the pre-26.2 standalone Vulkan 1.2 renderer (resolving overloaded addWeatherPass mixin misses on NeoForge 1.21.2 - 26.1.2 by filtering directly via WeatherEffectRendererMixin).
+- Added independent rain/snow suppression with cloud-ceiling visibility fade, suppressed vanilla ParticleTypes.RAIN splash particles while preserving rain audio, fixed fallback vanilla weather blending (RenderTypeMixin), and synchronized thunderstorm lightning flashes ahead of thunder sound.
+
+### Water, Shadows & Underwater Optics
+- Improved door and trapdoor shadow consistency for both sunlight and block-light sources.
+- Enhanced water surface readability in shaded and dark areas.
+- Added underwater biome-transition fog and color blending (e.g., looking from clear water into swamp water).
+- Fixed underwater water-surface visibility beneath tree canopies and block overhangs.
+
+### Distribution
+- Built-in shaders are precompiled as debug-stripped Khronos SPIR-V modules, and GitHub release JARs bundle the Slang compiler runtime (slang-compiler.dll, slang-glslang.dll, slang-glsl-module.dll) for custom Slang shader packs.
+
 ## 2.4.6
 
 ### Hardware Ray Tracing (VK_KHR_ray_query)
